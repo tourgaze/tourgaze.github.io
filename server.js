@@ -22,6 +22,8 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json',
   '.woff2': 'font/woff2',
@@ -44,11 +46,21 @@ const server = http.createServer((req, res) => {
       res.end('<h1>404</h1><p>Not found: ' + urlPath + '</p>');
       return;
     }
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-cache',
-    });
-    res.end(data);
+      'Accept-Ranges': 'bytes',
+    };
+    // Browsers ask for parts of a file when you jump to another place in the video
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+    if (range && Number(range[1]) < data.length) {
+      const start = Number(range[1]);
+      const end = Math.min(range[2] ? Number(range[2]) : Infinity, data.length - 1);
+      headers['Content-Range'] = `bytes ${start}-${end}/${data.length}`;
+      res.writeHead(206, headers).end(data.subarray(start, end + 1));
+      return;
+    }
+    res.writeHead(200, headers).end(data);
   });
 });
 

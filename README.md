@@ -25,6 +25,7 @@ site/                 # the deployable static site (this is what Pages publishes
 ├── style.css         # styles (dark theme, brand gradient #4f8cff→#7c5cff)
 ├── main.js           # nav, scroll-reveal, copy buttons, interactive ride demo
 ├── tour-demo.js      # baked-in sample ride: window.TOUR_DEMO (real, downsampled)
+├── tourgaze-demo.mp4 # demo video, with subtitles (.en.vtt) and preview picture (demo-poster.jpg)
 └── goat.svg          # climbing-goat logo / favicon
 server.js             # zero-dep static server for `npm run serve`
 package.json          # scripts only — no deps

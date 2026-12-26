@@ -156,6 +156,11 @@ ul.checks li::before { content: "✓"; color: var(--accent); font-weight: 800; }
 .demo-cap { color: var(--muted); font-size: 13.5px; margin: 16px auto 0; max-width: 640px; }
 .demo-cap b { color: var(--fg); }
 
+/* Demo video */
+#video { padding-bottom: 0; }
+.demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000;
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+
 /* MapLibre controls — dark theme to match the app */
 .maplibregl-ctrl-attrib { background: rgba(12,19,32,.7) !important; }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { color: var(--muted) !important; font-size: 10px; }
